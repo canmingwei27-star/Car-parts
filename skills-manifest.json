@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "platform": "amazon",
+  "repository": "https://github.com/canmingwei27-star/weicanming-Amazion-skill-box.git",
+  "ref": "main",
+  "routing_policy": [
+    "An explicitly named skill wins over fuzzy matching.",
+    "Otherwise route only when one skill is a clear semantic match.",
+    "If no skill matches or multiple skills are equally plausible, ask a focused clarification question.",
+    "Use multiple skills only when the user requests combined work or the requested tasks are clearly independent.",
+    "Read this compact catalog first; load only the selected skill's SKILL.md and its referenced material."
+  ],
+  "router": {
+    "name": "amazon-skill-router",
+    "path": "amazon-skill-router",
+    "include": ["SKILL.md", "references"],
+    "description": "Route Amazon requests to the best matching child skill."
+  },
+  "skills": [
+    {
+      "name": "amazon-listing-workflow",
+      "path": "skills/amazon-listing-workflow",
+      "category": "Listing",
+      "include": ["SKILL.md", "references", "scripts", "agents", "敏感词-词库.xlsx"],
+      "description": "Run the Amazon Listing workflow from intake through copy QA and image planning.",
+      "triggers": ["Amazon Listing", "Listing全流程", "标题五点描述QA", "亚马逊Listing"],
+      "excludes": ["Image generation alone"]
+    },
+    {
+      "name": "amazon-variant-planning",
+      "path": "skills/amazon-variant-planning",
+      "category": "Listing",
+      "include": ["SKILL.md", "references", "scripts", "agents"],
+      "description": "Normalize Amazon product variants and bind facts to parent SKUs and MSKUs.",
+      "triggers": ["亚马逊变体", "变体表", "父体子体", "MSKU变体"],
+      "excludes": []
+    },
+    {
+      "name": "amazon-image-planning",
+      "path": "skills/amazon-image-planning",
+      "category": "Listing",
+      "include": ["SKILL.md", "references", "assets", "agents"],
+      "description": "Create a fact-grounded nine-image Amazon listing plan without generating images.",
+      "triggers": ["九图策划", "亚马逊图片策划", "Listing图片方案"],
+      "excludes": ["Direct image generation"]
+    },
+    {
+      "name": "amazon-image-generation",
+      "path": "skills/amazon-image-generation",
+      "category": "图片生成",
+      "include": ["SKILL.md", "references", "agents"],
+      "description": "Generate or plan Amazon listing and A+ images after copy and image planning are complete.",
+      "triggers": ["生成亚马逊图片", "生成Listing图片", "生成A+图片", "图片生成"],
+      "excludes": ["Text-only nine-image planning"]
+    },
+    {
+      "name": "amazon-review-analysis",
+      "path": "skills/amazon-review-analysis",
+      "category": "评论分析",
+      "include": ["SKILL.md"],
+      "description": "Analyze Amazon buyer reviews and generate evidence-grounded product insights.",
+      "triggers": [
+        "评论分析",
+        "亚马逊评论分析",
+        "买家评论分析",
+        "review analysis",
+        "Amazon buyer reviews",
+        "review strengths and weaknesses"
+      ],
+      "excludes": [
+        "Review analysis for a platform explicitly identified as non-Amazon"
+      ]
+    }
+  ]
+}
