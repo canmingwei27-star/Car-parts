@@ -1,6 +1,6 @@
 # 亚马逊运营-汽配-技能库
 
-给 AI 助手使用的亚马逊运营工具箱：分析评论、编写 Listing、整理变体，以及策划和生成图片。
+给 AI 助手使用的亚马逊运营工具箱：分析评论、编写 Listing、整理变体，以及策划和生成图片，以及整理汽配车型适配。
 
 采用 **英文目录名 + 中文功能名称**。日常使用时直接用中文描述需求即可。
 
@@ -15,6 +15,7 @@
 | 九图策划 | [amazon-image-planning](skills/amazon-image-planning/) | 规划九张产品图的内容、构图、素材和中英上图文案，交付独立 HTML 方案 |
 | 图片生成（可选） | [amazon-image-generation](skills/amazon-image-generation/) | 根据产品资料和图片方案，按需生成 Listing 图片或 A+ 图片 |
 | 汽配图片skill | [amazon-auto-template-images](skills/amazon-auto-template-images/) | 按最终成品样式逐图替换汽配素材、局部修图并交付完整套图 |
+| 车型配对skill | [vehicle-fitment-matching](skills/vehicle-fitment-matching/) | 绑定 OE 车型和套装 SKU，输出单号明细和共同适配车型 |
 
 完整 Listing 流程：
 
@@ -31,13 +32,14 @@ weicanming-Amazion-skill-box/
 ├── amazon-skill-router/          # 技能导航入口
 │   ├── SKILL.md
 │   └── references/skill-catalog.md  # 根据技能清单自动生成的导航索引
-├── skills/                      # 六个业务技能
+├── skills/                      # 七个业务技能
 │   ├── amazon-review-analysis/   # 评论分析
 │   ├── amazon-listing-workflow/  # Listing 全流程
 │   ├── amazon-variant-planning/  # 变体规划
 │   ├── amazon-image-planning/    # 九图策划
 │   ├── amazon-image-generation/  # 图片生成（可选）
-│   └── amazon-auto-template-images/ # 汽配图片skill
+│   ├── amazon-auto-template-images/ # 汽配图片skill
+│   └── vehicle-fitment-matching/ # 车型配对skill
 ├── scripts/                     # 技能同步、导航索引生成工具
 └── tests/                       # 清单与同步工具的测试
 ```
@@ -60,6 +62,7 @@ weicanming-Amazion-skill-box/
 | 整理变体 | “整理这份变体表，检查 MSKU 冲突” | 父体 SKU、MSKU、属性及规格表 |
 | 策划图片 | “为这个产品做九图策划” | 产品事实、现有文案、产品图及变体资料 |
 | 生成图片 | “按方案生成第 1 张产品图”或“生成普通 A+ 图片” | 产品参考图、图片方案及尺寸要求 |
+| 整理汽配车型 | “调用车型配对skill，整理套装共同适配车型” | 套装 SKU、OE 号及对应车型和年份 |
 
 也可以指定英文技能名，例如：“调用 `amazon-image-planning`”。资料不全时，助手会说明缺少什么。
 
@@ -77,7 +80,7 @@ weicanming-Amazion-skill-box/
 python scripts/sync_skills.py --source auto
 ```
 
-默认安装到用户目录下的 `~/.codex/skills/`，包含技能导航和清单中的六个业务技能。同名技能已存在时会跳过。
+默认安装到用户目录下的 `~/.codex/skills/`，包含技能导航和清单中的七个业务技能。同名技能已存在时会跳过。
 
 `--source auto` 每次运行都会检查 GitHub 指定分支（默认 `main`）的最新技能内容，并从远程版本同步；不会修改本地仓库或同步脚本自身。连接失败时会明确提示，再使用本地文件，不会声称已更新到最新版。
 

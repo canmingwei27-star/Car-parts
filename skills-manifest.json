@@ -140,6 +140,21 @@
         "无模板的通用图片生成",
         "仅做九图文字策划"
       ]
+    },
+    {
+      "name": "vehicle-fitment-matching",
+      "path": "skills/vehicle-fitment-matching",
+      "category": "汽配车型适配",
+      "include": [
+        "SKILL.md"
+      ],
+      "description": "按 OE 号录入适配车型、绑定套装 SKU，并输出单号明细和共同适配年份。",
+      "triggers": [
+        "车型配对skill",
+        "OE适配车型",
+        "套装共同适配车型"
+      ],
+      "excludes": []
     }
   ]
 }
