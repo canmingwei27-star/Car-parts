@@ -14,6 +14,7 @@
 | 变体规划 | [amazon-variant-planning](skills/amazon-variant-planning/) | 整理父体和 MSKU 的颜色、尺寸等属性，检查重复与冲突，将文案绑定到对应变体 |
 | 九图策划 | [amazon-image-planning](skills/amazon-image-planning/) | 规划九张产品图的内容、构图、素材和中英上图文案，交付独立 HTML 方案 |
 | 图片生成（可选） | [amazon-image-generation](skills/amazon-image-generation/) | 根据产品资料和图片方案，按需生成 Listing 图片或 A+ 图片 |
+| 汽配图片skill | [amazon-auto-template-images](skills/amazon-auto-template-images/) | 按最终成品样式逐图替换汽配素材、局部修图并交付完整套图 |
 
 完整 Listing 流程：
 
@@ -30,12 +31,13 @@ weicanming-Amazion-skill-box/
 ├── amazon-skill-router/          # 技能导航入口
 │   ├── SKILL.md
 │   └── references/skill-catalog.md  # 根据技能清单自动生成的导航索引
-├── skills/                      # 五个业务技能
+├── skills/                      # 六个业务技能
 │   ├── amazon-review-analysis/   # 评论分析
 │   ├── amazon-listing-workflow/  # Listing 全流程
 │   ├── amazon-variant-planning/  # 变体规划
 │   ├── amazon-image-planning/    # 九图策划
-│   └── amazon-image-generation/  # 图片生成（可选）
+│   ├── amazon-image-generation/  # 图片生成（可选）
+│   └── amazon-auto-template-images/ # 汽配图片skill
 ├── scripts/                     # 技能同步、导航索引生成工具
 └── tests/                       # 清单与同步工具的测试
 ```
@@ -75,7 +77,7 @@ weicanming-Amazion-skill-box/
 python scripts/sync_skills.py --source auto
 ```
 
-默认安装到用户目录下的 `~/.codex/skills/`，包含技能导航和清单中的五个业务技能。同名技能已存在时会跳过。
+默认安装到用户目录下的 `~/.codex/skills/`，包含技能导航和清单中的六个业务技能。同名技能已存在时会跳过。
 
 `--source auto` 每次运行都会检查 GitHub 指定分支（默认 `main`）的最新技能内容，并从远程版本同步；不会修改本地仓库或同步脚本自身。连接失败时会明确提示，再使用本地文件，不会声称已更新到最新版。
 
