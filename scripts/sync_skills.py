@@ -17,7 +17,7 @@ import urllib.error
 import zipfile
 
 
-REPOSITORY = "canmingwei27-star/weicanming-Amazion-skill-box"
+REPOSITORY = "canmingwei27-star/Car-parts"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -170,10 +170,16 @@ def repository_fingerprint(repo_root: Path) -> dict[str, str]:
             if not source.exists():
                 raise RuntimeError(f"Missing skill include: {source}")
             files.update(source.rglob("*")) if source.is_dir() else files.add(source)
-    return {
-        path.relative_to(repo_root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in files if path.is_file()
-    }
+    root = repo_root.resolve()
+    fingerprint = {}
+    for path in files:
+        if path.is_file():
+            try:
+                key = path.resolve().relative_to(root).as_posix()
+            except ValueError:
+                key = path.as_posix()
+            fingerprint[key] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return fingerprint
 
 
 def sync_selected_source(source: str, local_repository: Path | None,
