@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "platform": "amazon",
-  "repository": "https://github.com/canmingwei27-star/weicanming-Amazion-skill-box.git",
+  "repository": "https://github.com/canmingwei27-star/Car-parts.git",
   "ref": "main",
   "routing_policy": [
     "An explicitly named skill wins over fuzzy matching.",

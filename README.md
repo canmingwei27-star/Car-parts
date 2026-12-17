@@ -26,7 +26,7 @@
 ## 2. 目录结构
 
 ```text
-weicanming-Amazion-skill-box/
+Car-parts/
 ├── README.md                     # 使用说明书
 ├── skills-manifest.json          # 技能清单：名称、路径、用途和触发词
 ├── amazon-skill-router/          # 技能导航入口
