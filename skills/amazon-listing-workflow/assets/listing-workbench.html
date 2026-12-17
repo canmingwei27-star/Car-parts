@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Listing 工作台模板</title><style>body{font:16px/1.6 system-ui,sans-serif;background:#eef2f5;color:#192732;margin:0}main{max-width:920px;margin:auto;padding:24px}section{background:white;padding:20px;border-radius:12px;margin:16px 0}p{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#465b69}button{cursor:pointer;padding:5px 12px}[hidden]{display:none!important}.listing-nav{position:sticky;top:0;z-index:2;background:#eef2f5;padding:10px 0 8px;border-bottom:1px solid #cdd9e0}.listing-tabs,.listing-jumps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}.listing-tabs a,.listing-jumps a{display:inline-block;text-decoration:none;border:1px solid #afc1ce;border-radius:8px;padding:5px 10px;color:#233d50;background:#fff}.listing-tabs a[aria-current]{background:#164b69;color:white;border-color:#164b69}.listing-jumps{margin-top:8px;font-size:14px}.listing-jumps a{border-color:transparent;background:#e0e9ef}.listing-nav a:focus-visible{outline:2px solid #164b69;outline-offset:2px}section[id] h3[id],section[id] details[id]{scroll-margin-top:var(--listing-offset,150px)}section[id] details{border:1px solid #cdd9e0;border-radius:8px;padding:10px 14px;margin:16px 0}section[id] summary{cursor:pointer;font-weight:bold}section[id] h2{overflow-wrap:anywhere}@media(max-width:560px){main{padding:12px}section{padding:14px}.listing-tabs a,.listing-jumps a{padding:4px 7px}}
+:root{color-scheme:dark;--ink:#f0f5fa;--muted:#b7c5d5;--line:#ffffff20;--pane:#19262eea;--accent:#5279ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:#111d26;background-image:radial-gradient(ellipse at 12% 12%,#33462f88,transparent 44%),radial-gradient(ellipse at 95% 94%,#60482c66,transparent 37%),linear-gradient(138deg,#0b151c 10%,#1c303a 42%,#101823 70%,#162b33);background-attachment:fixed}
+main{max-width:1740px;margin:0 auto;padding:34px 36px 64px 258px}
+h1{font-size:clamp(26px,3vw,38px);line-height:1.2;margin:0 0 22px;letter-spacing:-.02em}
+h2{font-size:21px;margin:0 0 4px}h3{font-size:15px;margin:22px 0 8px;border-top:1px solid var(--line);padding-top:15px}h3 small{font-size:11px;color:var(--muted);margin-left:6px;font-weight:400}
+section{background:var(--pane);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:16px 0;box-shadow:0 12px 35px #050a1130;backdrop-filter:blur(16px)}
+section p{margin:8px 0;color:var(--muted)}
+section p[lang]{color:var(--ink);background:#121c2b;border:1px solid #ffffff19;padding:11px 14px;border-radius:10px}
+section button{border:1px solid #7995ff55;border-radius:8px;color:white;background:#4568db;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer}
+section button:hover{background:#5a7aed}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #a8bbff;outline-offset:3px}
+main>details{color:var(--muted);margin:0 0 12px;font-size:13px}main>details>summary{cursor:pointer;width:fit-content}
+.listing-nav{width:214px;position:fixed;top:0;bottom:0;left:0;overflow:auto;padding:29px 17px 24px;background:#0e1921d9;border:0;border-right:1px solid var(--line);backdrop-filter:blur(16px)}
+.sidebar-title{font-size:20px;font-weight:700;margin:0 4px 22px;color:var(--ink)}
+.listing-tabs,.listing-jumps{flex-direction:column;gap:4px}
+.listing-tabs a,.listing-jumps a{border:0;border-radius:9px;padding:7px 11px;color:var(--ink);background:transparent}
+.listing-tabs a:hover,.listing-jumps a:hover{background:#ffffff15}
+.listing-tabs a[aria-current]{background:#524790;color:white}
+.listing-jumps{margin-top:18px;padding-top:13px;border-top:1px solid var(--line)}
+.listing-jumps a{font-size:13px;color:#d7e1ef}
+section[id] h3[id],section[id] details[id]{scroll-margin-top:20px}
+section[id] details{border-color:var(--line);background:#111c2770;padding:12px 14px}
+@media(min-width:1740px){.listing-nav{left:calc((100% - 1740px)/2)}}
+@media(max-width:760px){main{padding:18px 12px 36px}h1{margin:0 0 14px}.listing-nav{width:auto;position:sticky;top:0;bottom:auto;left:auto;margin:0 -12px 12px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}.sidebar-title{display:none}.listing-tabs,.listing-jumps{flex-direction:row;gap:4px}.listing-jumps{margin-top:6px;padding-top:4px}.listing-tabs a,.listing-jumps a{padding:4px 8px}section{padding:16px}section[id] h3[id],section[id] details[id]{scroll-margin-top:var(--listing-offset,126px)}}
+</style><main>
+<h1>Listing 工作台</h1>
+<nav aria-label="Listing 导航"><p><a href="#PARENT-SKU">父体 SKU</a></p><p><a href="#CHILD-SKU-A">子体 SKU A</a></p><p><a href="#CHILD-SKU-B">子体 SKU B</a></p></nav>
+<section><p>这是展示模板。生成 Listing 时替换示例 SKU、文案、译文与字段状态。</p></section>
+<section id="PARENT-SKU" data-label="父体">
+  <h2>父体 SKU · PARENT-SKU</h2>
+  <p>父体共用资料</p>
+  <h3>标题第 1 段 · 主标题 <small>21 字符</small></h3><p lang="en-US">Example product title</p><button type="button">复制英文</button><p>主标题占位内容</p>
+  <h3>标题第 2 段 · 商品亮点（Item Highlights） <small>22 字符</small></h3><p lang="en-US">Example item highlight</p><button type="button">复制英文</button><p>商品亮点占位内容</p>
+  <h3>五点 1 <small>22 字符</small></h3><p lang="en-US">Example bullet point 1</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 2 <small>22 字符</small></h3><p lang="en-US">Example bullet point 2</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 3 <small>22 字符</small></h3><p lang="en-US">Example bullet point 3</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 4 <small>22 字符</small></h3><p lang="en-US">Example bullet point 4</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 5 <small>22 字符</small></h3><p lang="en-US">Example bullet point 5</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>长描述 <small>27 字符</small></h3><p lang="en-US">Example product description</p><button type="button">复制英文</button><p>长描述占位内容</p>
+  
+  <h3>变体名称</h3>
+  <p>Size 字段示例</p>
+  <h4>CHILD-SKU-A</h4><p lang="en-US">Size A</p><button type="button">复制英文</button><p>规格 A</p>
+  <h4>CHILD-SKU-B</h4><p lang="en-US">Size B</p><button type="button">复制英文</button><p>规格 B</p>
+</section>
+<section id="CHILD-SKU-A" data-label="规格 A">
+  <h2>子体 SKU A · CHILD-SKU-A</h2>
+  <p>父体 SKU PARENT-SKU</p>
+  <h3>标题第 1 段 · 主标题 <small>21 字符</small></h3><p lang="en-US">Example product title</p><button type="button">复制英文</button><p>主标题占位内容</p>
+  <h3>标题第 2 段 · 商品亮点（Item Highlights） <small>22 字符</small></h3><p lang="en-US">Example item highlight</p><button type="button">复制英文</button><p>商品亮点占位内容</p>
+  <h3>五点 1 <small>22 字符</small></h3><p lang="en-US">Example bullet point 1</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 2 <small>22 字符</small></h3><p lang="en-US">Example bullet point 2</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 3 <small>22 字符</small></h3><p lang="en-US">Example bullet point 3</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 4 <small>22 字符</small></h3><p lang="en-US">Example bullet point 4</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 5 <small>22 字符</small></h3><p lang="en-US">Example bullet point 5</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>长描述 <small>27 字符</small></h3><p lang="en-US">Example product description</p><button type="button">复制英文</button><p>长描述占位内容</p>
+  <h3>QA 候选 · 待人工筛选</h3><h3>候选 1 · 待核实 <small>39 字符</small></h3><p lang="en-US">Q: Example question?
+A: Example answer.</p><button type="button">复制英文</button><p>问：候选问题。
+答：候选答案。</p><h3>后台搜索词 <small>20 字符</small></h3><p lang="en-US">example search terms</p><button type="button">复制英文</button><p>搜索词占位内容</p>
+  <h3>变体名称</h3>
+  <p>Size 字段示例</p>
+  <h4>CHILD-SKU-A</h4><p lang="en-US">Size A</p><button type="button">复制英文</button><p>规格 A</p>
+</section>
+<section id="CHILD-SKU-B" data-label="规格 B">
+  <h2>子体 SKU B · CHILD-SKU-B</h2>
+  <p>父体 SKU PARENT-SKU</p>
+  <h3>标题第 1 段 · 主标题 <small>21 字符</small></h3><p lang="en-US">Example product title</p><button type="button">复制英文</button><p>主标题占位内容</p>
+  <h3>标题第 2 段 · 商品亮点（Item Highlights） <small>22 字符</small></h3><p lang="en-US">Example item highlight</p><button type="button">复制英文</button><p>商品亮点占位内容</p>
+  <h3>五点 1 <small>22 字符</small></h3><p lang="en-US">Example bullet point 1</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 2 <small>22 字符</small></h3><p lang="en-US">Example bullet point 2</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 3 <small>22 字符</small></h3><p lang="en-US">Example bullet point 3</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 4 <small>22 字符</small></h3><p lang="en-US">Example bullet point 4</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>五点 5 <small>22 字符</small></h3><p lang="en-US">Example bullet point 5</p><button type="button">复制英文</button><p>五点占位内容</p>
+  <h3>长描述 <small>27 字符</small></h3><p lang="en-US">Example product description</p><button type="button">复制英文</button><p>长描述占位内容</p>
+  <h3>QA 候选 · 待人工筛选</h3><h3>候选 1 · 待核实 <small>39 字符</small></h3><p lang="en-US">Q: Example question?
+A: Example answer.</p><button type="button">复制英文</button><p>问：候选问题。
+答：候选答案。</p><h3>后台搜索词 <small>20 字符</small></h3><p lang="en-US">example search terms</p><button type="button">复制英文</button><p>搜索词占位内容</p>
+  <h3>变体名称</h3>
+  <p>Size 字段示例</p>
+  <h4>CHILD-SKU-B</h4><p lang="en-US">Size B</p><button type="button">复制英文</button><p>规格 B</p>
+</section>
+</main><script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){b.textContent='请手动复制';return}}b.textContent='已复制'})</script><script>(() => {
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const nav = document.querySelector('main > nav');
+  if (!nav || sections.length === 0) return;
+  const intro = document.querySelector('main > section:not([id])');
+  const tabs = document.createElement('div');
+  tabs.className = 'listing-tabs';
+  const jumps = document.createElement('div');
+  jumps.className = 'listing-jumps';
+  nav.className = 'listing-nav';
+  const sidebarTitle = document.createElement('div');
+  sidebarTitle.className = 'sidebar-title';
+  sidebarTitle.textContent = 'Listing 工作台';
+  nav.append(sidebarTitle,tabs,jumps);
+  nav.querySelectorAll('p').forEach(p => p.hidden = true);
+  const ordered = sections;
+  const tabsById = new Map();
+  const groups = [
+    ['title','标题',t=>t.startsWith('标题第 1 段')],
+    ['bullets','五点',t=>t.startsWith('五点 1 ')],
+    ['description','长描述',t=>t.startsWith('长描述')],
+    ['qa','QA',t=>t.startsWith('QA 候选')],
+    ['keywords','后台搜索词',t=>t.startsWith('后台搜索词')],
+    ['variation','变体名称',t=>t.startsWith('变体名称')]
+  ];
+  function link(label,id) {
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = label;
+    return a;
+  }
+  for (const section of ordered) {
+    const a = link(section.dataset.label || section.id,section.id);
+    tabsById.set(section.id,a);
+    tabs.append(a);
+    for (const [key,,matches] of groups) {
+      const heading = [...section.querySelectorAll('h3')].find(item=>matches(item.textContent));
+      if (!heading) continue;
+      const id = section.id + '--' + key;
+      if (key !== 'qa') {
+        heading.id=id;
+        continue;
+      }
+      const details=document.createElement('details');
+      details.id=id;
+      const summary=document.createElement('summary');
+      summary.textContent=heading.textContent;
+      heading.before(details);
+      details.append(summary);
+      let node=heading.nextElementSibling;
+      heading.remove();
+      while(node && !(node.tagName==='H3' && node.textContent.startsWith('后台搜索词'))){
+        const next=node.nextElementSibling;
+        details.append(node);
+        node=next;
+      }
+    }
+  }
+  if(intro){
+    const details=document.createElement('details');
+    const summary=document.createElement('summary');
+    summary.textContent='资料与复查说明';
+    intro.before(details);
+    details.append(summary,intro);
+  }
+  function updateOffset(){
+    document.documentElement.style.setProperty('--listing-offset',(nav.offsetHeight+12)+'px');
+  }
+  function render(scroll){
+    const [sku,key]=location.hash.slice(1).split('--');
+    const section=ordered.find(item=>item.id===sku) || ordered[0];
+    for(const item of ordered){
+      item.hidden=item!==section;
+      const tab=tabsById.get(item.id);
+      if(item===section)tab.setAttribute('aria-current','page');
+      else tab.removeAttribute('aria-current');
+    }
+    jumps.replaceChildren();
+    for(const [group,label] of groups){
+      const id=section.id+'--'+group;
+      if(document.getElementById(id))jumps.append(link(label,id));
+    }
+    updateOffset();
+    if(!scroll)return;
+    const target=key && document.getElementById(section.id+'--'+key);
+    if(target){
+      if(target.tagName==='DETAILS')target.open=true;
+      target.scrollIntoView();
+    }else window.scrollTo({top:0});
+  }
+  window.addEventListener('hashchange',()=>render(true));
+  window.addEventListener('resize',updateOffset);
+  render(Boolean(location.hash));
+})();</script></html>
