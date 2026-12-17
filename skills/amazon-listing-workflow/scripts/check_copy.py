@@ -154,10 +154,13 @@ def check(data):
                             "main_with_spaces": len(main), "subtitle_with_spaces": len(sub)}
         if len(main) > 75:
             errors.append("title.main exceeds 75 characters including spaces")
-        if any(not (char.isalnum() or char == " ") for char in sub):
+        automotive_oe = title.get("mode") == "automotive_oe"
+        if len(sub) > 125:
+            errors.append("title.subtitle exceeds 125 characters including spaces")
+        if not automotive_oe and any(not (char.isalnum() or char == " ") for char in sub):
             errors.append("title.subtitle must contain no punctuation or symbols")
-        if not 110 < len(sub) < 125:
-            errors.append("title.subtitle must be greater than 110 and less than 125 characters including spaces (111-124)")
+        if not automotive_oe and len(sub) <= 110:
+            errors.append("title.subtitle must be greater than 110 characters in standard mode")
         if any(char in main + sub for char in "\r\n\u2028\u2029"):
             errors.append("Title fields must be single-line")
         if any(t != t.strip() or "  " in t or any(c.isspace() and c != " " for c in t)
@@ -171,29 +174,30 @@ def check(data):
                 raise ValueError(f"{key} must be a positive integer")
             elif len(text) > limit:
                 errors.append(f"title exceeds {key}={limit}")
-        roots = title.get("roots", [])
-        if not isinstance(roots, list) or any(not isinstance(root, str) for root in roots):
-            raise ValueError("roots must be a list of strings")
-        if any(not normalize(root) for root in roots):
-            raise ValueError("Root must not be blank")
-        check_title_sources(title, main, sub, roots, errors, warnings, metrics["title"])
-        counts, seen = [], set()
-        for root in roots:
-            normalized = normalize(root)
-            if normalized in seen:
-                continue
-            seen.add(normalized)
-            # Match each field separately; do not create a phrase across fields.
-            a, cjk = root_count(main, root)
-            b, _ = root_count(sub, root)
-            counts.append({"root": root, "count": a + b,
-                           "match_type": "substring_candidate" if cjk else "literal_boundary"})
-            if cjk:
-                warnings.append(f"Manually verify continuous-script root: {root}")
-            if a + b > 2:
-                errors.append(f"Title root occurs more than twice: {root}")
-        metrics["title"]["root_counts"] = counts
-        warnings.append("Root inflections and platform repeated-word rules require separate review")
+        if not automotive_oe:
+            roots = title.get("roots", [])
+            if not isinstance(roots, list) or any(not isinstance(root, str) for root in roots):
+                raise ValueError("roots must be a list of strings")
+            if any(not normalize(root) for root in roots):
+                raise ValueError("Root must not be blank")
+            check_title_sources(title, main, sub, roots, errors, warnings, metrics["title"])
+            counts, seen = [], set()
+            for root in roots:
+                normalized = normalize(root)
+                if normalized in seen:
+                    continue
+                seen.add(normalized)
+                # Match each field separately; do not create a phrase across fields.
+                a, cjk = root_count(main, root)
+                b, _ = root_count(sub, root)
+                counts.append({"root": root, "count": a + b,
+                               "match_type": "substring_candidate" if cjk else "literal_boundary"})
+                if cjk:
+                    warnings.append(f"Manually verify continuous-script root: {root}")
+                if a + b > 2:
+                    errors.append(f"Title root occurs more than twice: {root}")
+            metrics["title"]["root_counts"] = counts
+            warnings.append("Root inflections and platform repeated-word rules require separate review")
     if "bullets" in data:
         bullets = data["bullets"]
         if not isinstance(bullets, list):

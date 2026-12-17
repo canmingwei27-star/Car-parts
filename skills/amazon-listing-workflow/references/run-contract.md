@@ -60,7 +60,9 @@
 }
 ```
 
-副标题附subtitle_root_plan，按顺序保存raw、root_id、relevance、source、fact_ids或适配说明及排列理由；实际副标题按词根堆积，111–124字符含空格，单空格连接，禁止标点符号。不再要求subtitle_phrase_plan及中心名词/修饰关系；旧字段仅作历史记录。
+主标题最多 75 字符，副标题（Item Highlight / Item Highlights）最多 125 字符，两个上限均包含空格和标点，且适用于汽配 OE 模式。发布前按两个字段各自的实际原文计数，超限必须修改。 计数工具遇 `title.mode: "automotive_oe"` 时继续校验两段硬上限、单行和空格规则，同时跳过通用词根规则。
+
+通用模式副标题附subtitle_root_plan，按顺序保存raw、root_id、relevance、source、fact_ids或适配说明及排列理由；实际副标题按词根堆积，111–125字符含空格，单空格连接，禁止标点符号。不再要求subtitle_phrase_plan及中心名词/修饰关系；旧字段仅作历史记录。
 
 QA默认qas_delivery_mode=review_candidates，固定10条完整Q/A，状态为confirmed/inferred/unconfirmed。所有条目有source_refs；confirmed有fact_ids，其他条目有非空review_note且交付时逐条显示标签。QA候选齐备即生成done，人工审核另记pending_user_review；不得将旧版事实不足当数量缺口。verified模式只接受confirmed且有依据的答案。候选假设不迁入其他发布字段。
 
