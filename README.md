@@ -8,6 +8,7 @@
 
 | 中文名称 | 英文目录名 | 能做什么 |
 | --- | --- | --- |
+| 关键词打标 | [amazon-keyword-labeling](skills/amazon-keyword-labeling/) | 在卖家精灵原表的关键词翻译右侧插入词性，按原行序交付 Excel |
 | 技能导航 | [amazon-skill-router](amazon-skill-router/) | 根据你的需求选择合适的技能 |
 | 评论分析 | [amazon-review-analysis](skills/amazon-review-analysis/) | 分析买家评论，统计产品优缺点、出现频次和改进建议 |
 | Listing 全流程 | [amazon-listing-workflow](skills/amazon-listing-workflow/) | 整理资料、分析竞品和关键词，生成标题、五点、长描述、QA、后台搜索词（ST），检查文案并衔接图片策划 |
@@ -32,13 +33,14 @@ Car-parts/
 ├── amazon-skill-router/          # 技能导航入口
 │   ├── SKILL.md
 │   └── references/skill-catalog.md  # 根据技能清单自动生成的导航索引
-├── skills/                      # 七个业务技能
+├── skills/                      # 八个业务技能
 │   ├── amazon-review-analysis/   # 评论分析
 │   ├── amazon-listing-workflow/  # Listing 全流程
 │   ├── amazon-variant-planning/  # 变体规划
 │   ├── amazon-image-planning/    # 九图策划
 │   ├── amazon-image-generation/  # 图片生成（可选）
 │   ├── amazon-auto-template-images/ # 汽配图片skill
+│   ├── amazon-keyword-labeling/  # 关键词打标
 │   └── vehicle-fitment-matching/ # 车型配对skill
 ├── scripts/                     # 技能同步、导航索引生成工具
 └── tests/                       # 清单与同步工具的测试
@@ -57,6 +59,7 @@ Car-parts/
 
 | 想做的事 | 可以这样说 | 建议提供 |
 | --- | --- | --- |
+| 关键词打标 | “给这份卖家精灵关键词表打标签” | 原始 Excel、本品信息和目标站点 |
 | 分析评论 | “分析这些亚马逊评论，找出主要优缺点” | 评论表或文件，包含 ASIN、评论标题和正文 |
 | 编写 Listing | “根据这些资料生成美国站 Listing” | 产品信息、目标站点、关键词、竞品资料和禁用词 |
 | 整理变体 | “整理这份变体表，检查 MSKU 冲突” | 父体 SKU、MSKU、属性及规格表 |
@@ -80,7 +83,7 @@ Car-parts/
 python scripts/sync_skills.py --source auto
 ```
 
-默认安装到用户目录下的 `~/.codex/skills/`，包含技能导航和清单中的七个业务技能。同名技能已存在时会跳过。
+默认安装到用户目录下的 `~/.codex/skills/`，包含技能导航和清单中的八个业务技能。同名技能已存在时会跳过。
 
 `--source auto` 每次运行都会检查 GitHub 指定分支（默认 `main`）的最新技能内容，并从远程版本同步；不会修改本地仓库或同步脚本自身。连接失败时会明确提示，再使用本地文件，不会声称已更新到最新版。
 

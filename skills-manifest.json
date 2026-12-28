@@ -155,6 +155,25 @@
         "套装共同适配车型"
       ],
       "excludes": []
+    },
+    {
+      "name": "amazon-keyword-labeling",
+      "path": "skills/amazon-keyword-labeling",
+      "category": "关键词建库",
+      "include": [
+        "SKILL.md"
+      ],
+      "description": "按本品事实为卖家精灵关键词原表添加词性标签，保留原始行序。",
+      "triggers": [
+        "关键词打标",
+        "卖家精灵关键词分类",
+        "关键词翻译后插入词性",
+        "搭建亚马逊关键词库"
+      ],
+      "excludes": [
+        "Listing 文案字段分配",
+        "语法词性标注"
+      ]
     }
   ]
 }
