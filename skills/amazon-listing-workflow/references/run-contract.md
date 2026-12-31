@@ -60,7 +60,7 @@
 }
 ```
 
-主标题最多 75 字符，副标题（Item Highlight / Item Highlights）最多 125 字符，两个上限均包含空格和标点，且适用于汽配 OE 模式。发布前按两个字段各自的实际原文计数，超限必须修改。 计数工具遇 `title.mode: "automotive_oe"` 时继续校验两段硬上限、单行和空格规则，同时跳过通用词根规则。
+Item Name 为 65–75 字符，尽量接近 75；Item Highlight 最多 125 字符。均按实际原文计入空格和标点，适用于通用和汽配模式。汽配项目及每份稿件设置顶层 `copy_mode: "automotive_oe"`，包括单独五点稿；计数工具兼容旧版 `title.mode: "automotive_oe"`。汽配检查副标题 111–125 字符、原始词元与标点、主副标题词元合计重复、单行和空格规则。汽配稿的通用标题前缀和词根必填规则不适用，五点提纲可用空 `root_ids`。汽配证据、字段和 ST 按[汽配全流程](automotive-flow.md)记录。
 
 通用模式副标题附subtitle_root_plan，按顺序保存raw、root_id、relevance、source、fact_ids或适配说明及排列理由；实际副标题按词根堆积，111–125字符含空格，单空格连接，禁止标点符号。不再要求subtitle_phrase_plan及中心名词/修饰关系；旧字段仅作历史记录。
 
@@ -68,7 +68,7 @@ QA默认qas_delivery_mode=review_candidates，固定10条完整Q/A，状态为co
 
 示例数组只表示结构；完整成稿的 bullets 为5项，qas 为10项。标题字段映射由标题模块确定，未确认时 subtitle_field 为 null，不能默认所有站点支持 Item Highlights。
 
-`platform_main_limit`、`platform_subtitle_limit` 只有在核实本项目适用要求后填入数值；null 会让计数工具报告对应平台限制未验证。`roots` 必须从实际词根表传入完整有效目录的非空原词，用于重复与库外词检查；不得从生成标题反向提取，不添加库外词使检查通过。prefix四字段只放用户已确认的品牌、数量、总长度、颜色，不夹带形态或性能；core_keyword必须紧随固定前缀，并保留原关键词ID、原等级与来源于evidence.json。所有主副标题词根附root_id、源工作表及行号；前缀附fact_id。计数工具新增检查固定顺序与库外词，缺目录/前缀/核心词时不能视为标题通过。主标题少于75时附capacity_reason，说明完整词根无法继续填充的原因。
+`platform_main_limit`、`platform_subtitle_limit` 只有在核实本项目适用要求后填入数值；null 会让计数工具报告对应平台限制未验证。`roots` 必须从实际词根表传入完整有效目录的非空原词，用于重复与库外词检查；不得从生成标题反向提取，不添加库外词使检查通过。prefix四字段只放用户已确认的品牌、数量、总长度、颜色，不夹带形态或性能；core_keyword必须紧随固定前缀，并保留原关键词ID、原等级与来源于evidence.json。所有主副标题词根附root_id、源工作表及行号；前缀附fact_id。计数工具新增检查固定顺序与库外词，缺目录/前缀/核心词时不能视为标题通过。
 
 bullet_outline必须在五点成稿之前保存，完整提纲为按point_id 1–5排列的五项；每点focus、buyer_question、topic_id、claim_ids、fact_ids、root_ids必填。topic_id按主题含义归一化，不用point_1等位置编号假装独立主题；珠径、尺寸选择、卷长、包装数量同属specifications。claim_ids标识主要主张，一个主要主张只归一个点；支持事实可交叉引用。每点competitor_refs保留原点序号与片段，embedding_plan记录原词/ID/属性/计划语境，场景词明确分配位置。没有竞品时列表可空并记录原因，不能造来源。生成的每条bullet须匹配对应point_id、topic_id、claim_ids；来源记录与正文分离。
 

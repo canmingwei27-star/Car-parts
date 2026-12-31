@@ -3,6 +3,7 @@ import json
 import re
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 
@@ -79,16 +80,13 @@ def check_title_sources(title, main, sub, roots, errors, warnings, metrics):
                 errors.append("Title words outside root catalog (" + label + "): " + ", ".join(unknown))
     if len(main) < 75:
         metrics["remaining_to_75"] = 75 - len(main)
-        reason = title.get("capacity_reason")
-        warnings.append("Main title is below the 75-character target; review remaining root combinations")
-        if not isinstance(reason, str) or not reason.strip():
-            errors.append("title.capacity_reason is required when main title is below 75 characters")
-        else:
-            metrics["capacity_reason"] = reason
 
 
 
 def check_bullet_outline(data, bullets, errors, metrics):
+    automotive_oe = data.get("copy_mode") == "automotive_oe" or (
+        isinstance(data.get("title"), dict) and data["title"].get("mode") == "automotive_oe"
+    )
     outline = data.get("bullet_outline")
     if not isinstance(outline, list):
         errors.append("bullet_outline is required before generating bullets")
@@ -112,7 +110,8 @@ def check_bullet_outline(data, bullets, errors, metrics):
             seen_topics[topic] = index
         for field in ("claim_ids", "fact_ids", "root_ids"):
             value = point.get(field)
-            if not isinstance(value, list) or not value or any(
+            allow_empty = automotive_oe and field == "root_ids"
+            if not isinstance(value, list) or (not value and not allow_empty) or any(
                     not isinstance(item, str) or not item.strip() for item in value):
                 errors.append(f"Outline point {index} requires non-empty {field}")
         claims = point.get("claim_ids", [])
@@ -154,13 +153,29 @@ def check(data):
                             "main_with_spaces": len(main), "subtitle_with_spaces": len(sub)}
         if len(main) > 75:
             errors.append("title.main exceeds 75 characters including spaces")
-        automotive_oe = title.get("mode") == "automotive_oe"
+        if len(main) < 65:
+            errors.append("title.main is below 65 characters including spaces")
+        automotive_oe = data.get("copy_mode") == "automotive_oe" or title.get("mode") == "automotive_oe"
         if len(sub) > 125:
             errors.append("title.subtitle exceeds 125 characters including spaces")
         if not automotive_oe and any(not (char.isalnum() or char == " ") for char in sub):
             errors.append("title.subtitle must contain no punctuation or symbols")
-        if not automotive_oe and len(sub) <= 110:
-            errors.append("title.subtitle must be greater than 110 characters in standard mode")
+        if len(sub) <= 110:
+            errors.append("title.subtitle must be greater than 110 characters")
+        if automotive_oe:
+            original_tokens = title.get("subtitle_original_tokens", [])
+            if not isinstance(original_tokens, list) or any(
+                    not isinstance(token, str) or not token.strip() or any(c.isspace() for c in token)
+                    for token in original_tokens):
+                raise ValueError("subtitle_original_tokens must be a list of single source tokens")
+            for token in sub.split(" "):
+                if token and not token.isalnum() and (
+                        token not in original_tokens or not token[0].isalnum() or not token[-1].isalnum()):
+                    errors.append(f"title.subtitle contains an unsupported separator or token: {token}")
+            words = Counter(re.findall(r"[^\W_]+(?:[./+-][^\W_]+)*", normalize(main + " " + sub)))
+            for word, count in words.items():
+                if count > 2:
+                    errors.append(f"Title word occurs more than twice: {word}")
         if any(char in main + sub for char in "\r\n\u2028\u2029"):
             errors.append("Title fields must be single-line")
         if any(t != t.strip() or "  " in t or any(c.isspace() and c != " " for c in t)

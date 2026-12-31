@@ -10,7 +10,7 @@ HTML是供用户审阅与复制的交付页面，不表示整页可粘贴进亚�
 
 ## 工作台样式
 
-按[工作台与汽配交付约定](listing-workbench.md)及[离线示例模板](../assets/listing-workbench.html)生成。实际稿只显示用户请求和当前 SKU 适用的字段。用户指定其他界面时按其要求。
+按[工作台与汽配交付约定](listing-workbench.md)及[离线示例模板](../assets/listing-workbench.html)生成。实际稿只显示用户请求和当前 SKU 适用的字段。四项字段的区块标题和导航统一使用 `Item Name`、`Item Highlight`、`Bullet Point`、`Product Description`，五条逐点显示为 `Bullet Point 1` 至 `Bullet Point 5`。用户指定其他界面时按其要求。
 
 ## 双语对应
 

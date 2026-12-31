@@ -86,11 +86,9 @@ class TitleChecks(unittest.TestCase):
         data["title"]["main"] = data["title"]["main"].replace("Faux ", "Faux  ")
         self.assertTrue(any("single ordinary spaces" in e for e in self.errors(data)))
 
-    def test_short_title_requires_reason(self):
+    def test_title_in_range_does_not_require_capacity_reason(self):
         data = self.fixture()
         data["title"]["main"] = data["title"]["main"].removesuffix(" Craft")
-        self.assertTrue(any("capacity_reason" in e for e in self.errors(data)))
-        data["title"]["capacity_reason"] = "Example limitation for this fixture"
         self.assertTrue(check(data)["mechanical_passed"])
         self.assertTrue(check(data)["warnings"])
 
@@ -100,7 +98,7 @@ class TitleChecks(unittest.TestCase):
                 data = self.fixture()
                 data["title"]["subtitle"] = "x" * size
                 data["title"]["roots"].append("x" * size)
-                self.assertEqual(check(data)["mechanical_passed"], 111 <= size <= 124)
+                self.assertEqual(check(data)["mechanical_passed"], 111 <= size <= 125)
 
     def test_subtitle_limit_counts_spaces(self):
         data = self.fixture()
@@ -121,6 +119,15 @@ class TitleChecks(unittest.TestCase):
 
 
 class BulletOutlineChecks(unittest.TestCase):
+    def test_automotive_bullets_only_allow_empty_roots_but_require_facts(self):
+        data = self.fixture()
+        data["copy_mode"] = "automotive_oe"
+        for point in data["bullet_outline"]:
+            point["root_ids"] = []
+        self.assertTrue(check(data)["mechanical_passed"])
+        data["bullet_outline"][0]["fact_ids"] = []
+        self.assertFalse(check(data)["mechanical_passed"])
+
     def fixture(self):
         topics = ["specifications", "cut_retention", "wedding_use", "christmas_use", "diy_tying"]
         outline = [{"point_id": i, "topic_id": t, "focus": t,
@@ -220,6 +227,36 @@ class ReviewCandidateChecks(unittest.TestCase):
 
     def test_plain_subtitle_still_passes(self):
         self.assertTrue(check(TitleChecks().fixture())["mechanical_passed"])
+
+class AutomotiveTitleChecks(unittest.TestCase):
+    def test_item_name_length_boundaries(self):
+        for length in (64, 65, 75, 76):
+            with self.subTest(length=length):
+                data = {"copy_mode": "automotive_oe", "title": {
+                    "main": "A" * length,
+                    "subtitle": "B" * 111,
+                }}
+                self.assertEqual(check(data)["mechanical_passed"], 65 <= length <= 75)
+
+    def test_automotive_subtitle_length_and_source_punctuation(self):
+        title = {
+            "mode": "automotive_oe",
+            "main": "Example 2 Pack 00042 Mount " + "B" * 40,
+            "subtitle": "A" * 106 + " 5.5i",
+            "subtitle_original_tokens": ["5.5i"],
+        }
+        self.assertTrue(check({"title": title})["mechanical_passed"])
+        for subtitle in ("5.5i", "A" * 105 + ", 5.5i", "A" * 106 + " 5,5i"):
+            with self.subTest(subtitle=subtitle):
+                self.assertFalse(check({"title": dict(title, subtitle=subtitle)})["mechanical_passed"])
+
+    def test_automotive_word_limit_counts_both_title_fields(self):
+        data = {"copy_mode": "automotive_oe", "title": {
+            "main": "Example 2 Pack 00042 Mount",
+            "subtitle": "mount MOUNT " + "A" * 100,
+        }}
+        self.assertIn("Title word occurs more than twice: mount", check(data)["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()
